@@ -9,8 +9,12 @@ aq = AircraftRequests(sim, _time=2000)
 if aq is None:
     print("Sim: Not Connected")
     exit()
-
 print("Sim: Connected")
 
-dome_light_state = aq.get("LIGHT_CABIN")
-print(f"Dome Light On/Off: {dome_light_state}")
+
+def get_domelight_state():
+    return aq.get("LIGHT_CABIN")
+
+domelight = get_domelight_state()
+print("Domelight")
+
